@@ -30,8 +30,8 @@ export function createAuthService(db, config) {
     const hash = bcrypt.hashSync(input.password, config.bcryptRounds);
     try {
       // role is hard-coded to 'user' in the SQL: public registration can never create admins
-      const info = insertUser.run(input.name.trim(), email, hash);
-      return publicUser(byEmail.get(email) ?? { id: info.lastInsertRowid });
+      insertUser.run(input.name.trim(), email, hash);
+      return publicUser(byEmail.get(email));
     } catch (e) {
       if (String(e.code).startsWith('SQLITE_CONSTRAINT')) throw conflict('Email already registered');
       throw e;
