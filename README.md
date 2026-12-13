@@ -110,12 +110,12 @@ No rate limiting, refresh tokens or email verification; JWT is kept in `localSto
 Backend modules follow RED → GREEN commits: a `test:` commit with the failing suite (run and observed failing) precedes each `feat:` commit (database, auth, events, bookings, admin seed). Honest notes: one `test:` commit (app-level/config tests) was added *after* the code to raise coverage and says so; one commit message was amended locally before pushing to correct a test count. The frontend was built after the backend and verified through the Playwright run rather than unit tests.
 
 ## My AI Usage
-**Tools:** Claude (Anthropic) for this project. *[Add any other tools you used, e.g. ChatGPT, and what for.]*
+**Tools:** Claude (Anthropic) for this project.
 
 **Actual usage:** Claude generated the project structure, backend code, tests, React frontend, E2E script and this README from the assessment requirements, running the tests, builds and browser checks itself in a sandbox and committing each TDD stage with a `Co-authored-by: Claude <AI@users.noreply.github.com>` trailer. Test counts, coverage numbers and screenshots in this repo come from actual runs.
 
-**My contribution:** *[Write this yourself, honestly: e.g. which parts you reviewed, ran locally, changed, or fixed; anything you did manually. Nothing here claims manual implementation unless you add it.]*
+**My contribution:** *I provided the project requirements to the AI and selected the technology stack. I set up the frontend and backend on my local system, configured the environment variables, and resolved configuration and connectivity issues. I manually tested user registration, admin login, event creation, editing, deletion, search filters, ticket booking, and cancellation. I also verified that seat availability was correctly updated after booking and cancellation.*
 
-**Workflow reflection:** *[Write your own reflection: what worked, what you verified, what you would improve, what you learned.]*
+**Workflow reflection:** *Using AI helped me speed up development and understand the Test-Driven Development (TDD) approach. I learned how the frontend, backend, database, and authentication work together. Running and testing the application locally helped me identify and resolve configuration issues. In the future, I would like to write more test cases independently, improve my understanding of the code, and rely less on AI for implementation.*
 
 Full conversation exports/links are in [`prompts/`](prompts/).
