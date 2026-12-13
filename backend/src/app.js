@@ -3,6 +3,9 @@ import cors from 'cors';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
 import { authRoutes } from './routes/authRoutes.js';
+import { createEventService } from './services/eventService.js';
+import { createEventController } from './controllers/eventController.js';
+import { eventRoutes } from './routes/eventRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 export function createApp({ db, config }) {
@@ -12,6 +15,9 @@ export function createApp({ db, config }) {
 
   const authController = createAuthController(createAuthService(db, config));
   app.use('/api/auth', authRoutes({ db, config, authController }));
+
+  const eventController = createEventController(createEventService(db));
+  app.use('/api/events', eventRoutes({ db, config, eventController }));
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.use(notFoundHandler);
