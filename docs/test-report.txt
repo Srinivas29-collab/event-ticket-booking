@@ -1,0 +1,136 @@
+
+ RUN  v5.1.2 /home/claude/event-ticket-booking/backend
+
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > requires authentication 73ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > books tickets, decreases seats and stores the booking with total price 46ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > computes totals in integer minor units (3 x 19.99 = 59.97) 33ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > keeps the booking-time price even if the event price changes later 33ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > allows booking exactly all remaining seats 28ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects zero ticket counts with 400 and leaves seats unchanged 29ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects negative ticket counts with 400 and leaves seats unchanged 26ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects fractional ticket counts with 400 and leaves seats unchanged 24ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects missing ticket counts with 400 and leaves seats unchanged 34ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects string ticket counts with 400 and leaves seats unchanged 27ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects null ticket counts with 400 and leaves seats unchanged 29ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects more tickets than available with 409 and leaves seats unchanged 42ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects booking a sold-out event 27ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects booking a past event 30ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > rejects an event that started a moment ago 32ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/book > returns 404 for an unknown event and 400 for a malformed id 33ms
+ ✓ tests/bookings.test.js > Bookings API > concurrency > never overbooks under parallel requests (10 buyers, 5 seats) 153ms
+ ✓ tests/bookings.test.js > Bookings API > concurrency > never overbooks with multi-ticket parallel requests (3 x 2 tickets, 5 seats) 37ms
+ ✓ tests/bookings.test.js > Bookings API > concurrency > never overbooks when two separate DB connections compete for the same seats 41ms
+ ✓ tests/bookings.test.js > Bookings API > concurrency > restores seats only once when a booking is cancelled in parallel 39ms
+ ✓ tests/bookings.test.js > Bookings API > GET /api/bookings/me > requires authentication 25ms
+ ✓ tests/bookings.test.js > Bookings API > GET /api/bookings/me > returns only the caller's bookings (newest first) including cancelled ones and event details 27ms
+ ✓ tests/bookings.test.js > Bookings API > GET /api/bookings/me > returns an empty list for a user with no bookings 30ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > requires authentication 28ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > cancels the owner's booking, restores seats and marks it cancelled 32ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > lets freed seats be booked again 32ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > forbids cancelling someone else's booking (even for admins) and changes nothing 28ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > prevents double cancellation and does not restore seats twice 36ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > rejects cancellation once the event has started 35ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/bookings/:id/cancel > returns 404 for an unknown booking and 400 for a malformed id 35ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > lets an admin add seats 42ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > re-opens a sold-out event for booking 36ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > forbids normal users and requires authentication 32ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > rejects zero seat quantities with 400 and changes nothing 37ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > rejects negative seat quantities with 400 and changes nothing 42ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > rejects fractional seat quantities with 400 and changes nothing 24ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > rejects missing seat quantities with 400 and changes nothing 24ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > rejects string seat quantities with 400 and changes nothing 24ms
+ ✓ tests/bookings.test.js > Bookings API > POST /api/events/:id/add-seats > returns 404 for an unknown event 30ms
+ ✓ tests/events.test.js > Events API > authentication > get /api/events requires a token 87ms
+ ✓ tests/events.test.js > Events API > authentication > get /api/events/search requires a token 23ms
+ ✓ tests/events.test.js > Events API > authentication > post /api/events requires a token 21ms
+ ✓ tests/events.test.js > Events API > authentication > put /api/events/1 requires a token 25ms
+ ✓ tests/events.test.js > Events API > authentication > delete /api/events/1 requires a token 19ms
+ ✓ tests/events.test.js > Events API > POST /api/events > lets an admin create an event and returns decimal + minor-unit prices 23ms
+ ✓ tests/events.test.js > Events API > POST /api/events > stores 19.99 * 100 style prices without floating point drift 20ms
+ ✓ tests/events.test.js > Events API > POST /api/events > forbids normal users 21ms
+ ✓ tests/events.test.js > Events API > POST /api/events > rejects a duplicate event code with 409 (case-insensitive) 22ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for missing eventCode 16ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for blank name 16ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for missing venue 17ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for missing category 21ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for invalid dateTime 18ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for past dateTime 23ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for negative price 17ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for price with 3 decimals 23ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for non-numeric price 29ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for negative seats 18ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for fractional seats 18ms
+ ✓ tests/events.test.js > Events API > POST /api/events > returns 400 for string seats 19ms
+ ✓ tests/events.test.js > Events API > GET /api/events > lists only upcoming events, soonest first 23ms
+ ✓ tests/events.test.js > Events API > GET /api/events > returns an empty list when nothing is upcoming 15ms
+ ✓ tests/events.test.js > Events API > GET /api/events/:id > returns one event or 404 22ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > filters by name (partial, case-insensitive) 18ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > filters by venue 23ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > filters by category (case-insensitive) 17ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > filters by date range 25ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > filters by price range 17ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > combines filters with AND 19ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > treats % and _ in text filters literally 18ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > excludes past events 22ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > returns 400 for minPrice=abc 18ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > returns 400 for dateFrom=nope 21ms
+ ✓ tests/events.test.js > Events API > GET /api/events/search > returns 400 for minPrice=50&maxPrice=10 23ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > lets an admin update fields 19ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > forbids normal users 19ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > returns 404 for a missing event 25ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > rejects changing the code to one used by another event (409) 18ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > allows re-saving the same code on the same event 17ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > validates updated values 17ms
+ ✓ tests/events.test.js > Events API > PUT /api/events/:id > rejects an empty update body 17ms
+ ✓ tests/events.test.js > Events API > DELETE /api/events/:id > lets an admin delete an event without bookings 22ms
+ ✓ tests/events.test.js > Events API > DELETE /api/events/:id > forbids normal users 20ms
+ ✓ tests/events.test.js > Events API > DELETE /api/events/:id > returns 404 for a missing event 17ms
+ ✓ tests/events.test.js > Events API > DELETE /api/events/:id > rejects deleting an event that has bookings (history is preserved) 21ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > creates a normal user and never returns the password hash 53ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > ignores a client-supplied role so public registration cannot create admins 14ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > stores a bcrypt hash, not the plain-text password 18ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > rejects a duplicate email (case-insensitive) with 409 19ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > returns 400 for missing name 19ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > returns 400 for missing email 8ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > returns 400 for invalid email 8ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > returns 400 for missing password 13ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > returns 400 for short password 11ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/register > returns 400 for non-string password 9ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/login > returns a JWT and user for valid credentials 22ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/login > rejects a wrong password with 401 17ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/login > rejects an unknown email with the same 401 message (no user enumeration) 13ms
+ ✓ tests/auth.test.js > Authentication API > POST /api/auth/login > returns 400 when fields are missing 12ms
+ ✓ tests/auth.test.js > Authentication API > JWT authentication (GET /api/auth/me) > rejects requests without a token 9ms
+ ✓ tests/auth.test.js > Authentication API > JWT authentication (GET /api/auth/me) > rejects a malformed token 8ms
+ ✓ tests/auth.test.js > Authentication API > JWT authentication (GET /api/auth/me) > rejects a token signed with a different secret 12ms
+ ✓ tests/auth.test.js > Authentication API > JWT authentication (GET /api/auth/me) > rejects an expired token 22ms
+ ✓ tests/auth.test.js > Authentication API > JWT authentication (GET /api/auth/me) > rejects a valid token whose user no longer exists 25ms
+ ✓ tests/auth.test.js > Authentication API > JWT authentication (GET /api/auth/me) > returns the current user for a valid token 16ms
+ ✓ tests/auth.test.js > Authentication API > role-based authorization middleware > forbids normal users with 403 22ms
+ ✓ tests/auth.test.js > Authentication API > role-based authorization middleware > allows admins 16ms
+ ✓ tests/auth.test.js > Authentication API > role-based authorization middleware > returns 401 (not 403) when unauthenticated 8ms
+ ✓ tests/app.test.js > app-level behaviour > serves a health check 45ms
+ ✓ tests/app.test.js > app-level behaviour > returns 404 JSON for unknown routes 12ms
+ ✓ tests/app.test.js > app-level behaviour > returns 400 for malformed JSON bodies 16ms
+ ✓ tests/app.test.js > app-level behaviour > returns 413 for oversized bodies 11ms
+ ✓ tests/app.test.js > loadConfig > requires JWT_SECRET in production 1ms
+ ✓ tests/app.test.js > loadConfig > reads values from the environment 1ms
+ ✓ tests/seedAdmin.test.js > seedAdmin > creates an admin from environment variables with a hashed password 33ms
+ ✓ tests/seedAdmin.test.js > seedAdmin > is idempotent: does not create a duplicate or overwrite an existing user 8ms
+ ✓ tests/seedAdmin.test.js > seedAdmin > refuses to seed with missing email 5ms
+ ✓ tests/seedAdmin.test.js > seedAdmin > refuses to seed with missing password 4ms
+ ✓ tests/seedAdmin.test.js > seedAdmin > refuses to seed with weak password 3ms
+ ✓ tests/seedAdmin.test.js > seedAdmin > refuses to seed with invalid email 4ms
+ ✓ tests/db.test.js > database initialisation > creates users, events and bookings tables 19ms
+ ✓ tests/db.test.js > database initialisation > enforces foreign keys (booking requires existing user and event) 5ms
+ ✓ tests/db.test.js > database initialisation > rejects negative seats and invalid booking status via CHECK constraints 4ms
+ ✓ tests/db.test.js > database initialisation > uses an isolated temporary database file 4ms
+
+ Test Files  6 passed (6)
+      Tests  124 passed (124)
+   Start at  08:36:00
+   Duration  4.77s (tests 74%, import 24%, transform 2%, worker 1%)
+
+    Isolate  6 workers spawned · ~114ms startup each (spawn + environment, per file)
+             at least ~572ms faster with isolate: false — reuses workers across files instead of one per file
+

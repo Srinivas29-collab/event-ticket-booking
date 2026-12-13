@@ -1,0 +1,51 @@
+
+ RUN  v5.1.2 /home/claude/event-ticket-booking/backend
+      Coverage enabled with v8
+
+ ✓ tests/bookings.test.js (39 tests) 1584ms
+ ✓ tests/events.test.js (46 tests) 1166ms
+ ✓ tests/auth.test.js (23 tests) 318ms
+ ✓ tests/app.test.js (6 tests) 87ms
+ ✓ tests/seedAdmin.test.js (6 tests) 65ms
+ ✓ tests/db.test.js (4 tests) 31ms
+
+ Test Files  6 passed (6)
+      Tests  124 passed (124)
+   Start at  08:36:06
+   Duration  5.56s (tests 73%, import 22%, worker 2%, transform 2%)
+
+    Isolate  6 workers spawned · ~123ms startup each (spawn + environment, per file)
+             at least ~615ms faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.27 |    91.56 |     100 |   97.04 |                   
+ src               |     100 |    81.25 |     100 |     100 |                   
+  app.js           |     100 |      100 |     100 |     100 |                   
+  config.js        |     100 |    76.92 |     100 |     100 | 9-10,12           
+  errors.js        |     100 |      100 |     100 |     100 |                   
+ src/controllers   |     100 |      100 |     100 |     100 |                   
+  ...Controller.js |     100 |      100 |     100 |     100 |                   
+  ...Controller.js |     100 |      100 |     100 |     100 |                   
+  ...Controller.js |     100 |      100 |     100 |     100 |                   
+ src/db            |     100 |    83.33 |     100 |     100 |                   
+  index.js         |     100 |       50 |     100 |     100 | 8                 
+  schema.js        |     100 |      100 |     100 |     100 |                   
+  seedAdmin.js     |     100 |     87.5 |     100 |     100 | 9                 
+ src/middleware    |    92.3 |    93.75 |     100 |      90 |                   
+  auth.js          |     100 |      100 |     100 |     100 |                   
+  errorHandler.js  |   77.77 |    83.33 |     100 |   66.66 | 12-13             
+ src/routes        |     100 |      100 |     100 |     100 |                   
+  authRoutes.js    |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.js |     100 |      100 |     100 |     100 |                   
+  eventRoutes.js   |     100 |      100 |     100 |     100 |                   
+ src/services      |    93.5 |    92.48 |     100 |   96.27 |                   
+  authService.js   |   86.84 |    88.23 |     100 |   92.85 | 36-37             
+  ...ingService.js |   98.11 |    96.87 |     100 |     100 | 66                
+  eventService.js  |   93.57 |    92.52 |     100 |   95.55 | 86-87,145-146     
+ src/utils         |     100 |      100 |     100 |     100 |                   
+  money.js         |     100 |      100 |     100 |     100 |                   
+  parse.js         |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
