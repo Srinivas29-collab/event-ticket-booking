@@ -34,7 +34,7 @@ docs/                 # screenshots, test-report.txt, coverage-report.txt
 Services receive the database via dependency injection, so tests use a throw-away temp-file database and never touch real data.
 
 ## Setup
-Requires Node.js 20+.
+Requires Node.js (developed and tested on v22 LTS). `better-sqlite3` is a native module: `npm install` normally downloads a prebuilt binary; if that fails on your machine you need a C++ build toolchain (Python + make + compiler).
 ```bash
 # Backend
 cd backend
