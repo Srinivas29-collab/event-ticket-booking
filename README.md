@@ -34,7 +34,7 @@ docs/                 # screenshots, test-report.txt, coverage-report.txt
 Services receive the database via dependency injection, so tests use a throw-away temp-file database and never touch real data.
 
 ## Setup
-Requires Node.js (developed and tested on v22 LTS). `better-sqlite3` is a native module: `npm install` normally downloads a prebuilt binary; if that fails on your machine you need a C++ build toolchain (Python + make + compiler).
+Requires Node.js (developed and tested on v22 LTS). `better-sqlite3` is pinned to 12.9.0 because it ships prebuilt Windows/Linux/macOS binaries for Node 20/22 (13.2.0 did not for Windows, which forced a C++ compile). If install still tries to compile, install the Visual Studio Build Tools "Desktop development with C++" workload.
 ```bash
 # Backend
 cd backend
