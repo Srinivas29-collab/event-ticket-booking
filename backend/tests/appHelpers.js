@@ -41,3 +41,24 @@ export function createTestApp() {
 }
 
 export const bearer = (token) => ({ Authorization: `Bearer ${token}` });
+
+const isoIn = (ms) => new Date(Date.now() + ms).toISOString();
+export const DAY = 24 * 60 * 60 * 1000;
+export const futureIso = (days = 7) => isoIn(days * DAY);
+export const pastIso = (days = 1) => isoIn(-days * DAY);
+
+let seq = 0;
+/** Inserts an event directly into the DB (lets tests create past/started events). Prices in major units. */
+export function insertEvent(db, o = {}) {
+  seq += 1;
+  const row = {
+    eventCode: `EVT-${seq}-${Math.random().toString(36).slice(2, 6)}`,
+    name: 'Test Event', venue: 'Test Hall', category: 'Music',
+    dateTime: futureIso(7), ticketPrice: 10, seatsAvailable: 100, ...o,
+  };
+  const info = db
+    .prepare(`INSERT INTO events (event_code, name, venue, category, date_time, ticket_price_minor, seats_available)
+              VALUES (?, ?, ?, ?, ?, ?, ?)`)
+    .run(row.eventCode, row.name, row.venue, row.category, row.dateTime, Math.round(row.ticketPrice * 100), row.seatsAvailable);
+  return Number(info.lastInsertRowid);
+}
